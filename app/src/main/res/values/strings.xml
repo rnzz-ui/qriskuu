@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">qriskuu</string>
+    <string name="widget_name">qriskuu · hari ini</string>
+    <string name="widget_desc">Total uang masuk hari ini dan tombol Buat QRIS</string>
+</resources>
