@@ -1,0 +1,9 @@
+<resources>
+    <!-- Android 12+: ikon splash beranimasi (Q berputar masuk + gelombang) -->
+    <style name="Theme.Qriskuu.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/lime</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_anim</item>
+        <item name="windowSplashScreenAnimationDuration">1300</item>
+        <item name="postSplashScreenTheme">@style/Theme.Qriskuu</item>
+    </style>
+</resources>
