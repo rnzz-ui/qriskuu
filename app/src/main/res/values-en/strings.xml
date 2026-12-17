@@ -1,0 +1,20 @@
+<resources>
+    <string name="widget_name">qriskuu · today</string>
+    <string name="widget_desc">Money received today and a Create QRIS button</string>
+    <string name="sc_charge_short">Create QRIS</string>
+    <string name="sc_charge_long">Receive payment</string>
+    <string name="sc_report_short">Reports</string>
+    <string name="sc_report_long">Sales reports</string>
+    <string name="tile_charge">Create QRIS</string>
+    <string name="tile_cashier">Cashier mode</string>
+    <string name="widget_quick_qr_desc">Create QRIS quickly</string>
+    <string name="widget_quick_amount_desc">Quick amounts 10k–100k</string>
+    <string name="widget_recent_desc">Recent transactions</string>
+    <string name="widget_week_desc">7-day chart</string>
+    <string name="widget_cashier_desc">Turn cashier mode on / off</string>
+    <string name="widget_quick_qr_name">qriskuu · Create QRIS</string>
+    <string name="widget_quick_amount_name">qriskuu · Quick amounts</string>
+    <string name="widget_recent_name">qriskuu · Recent transactions</string>
+    <string name="widget_week_name">qriskuu · 7 days</string>
+    <string name="widget_cashier_name">qriskuu · Cashier mode</string>
+</resources>

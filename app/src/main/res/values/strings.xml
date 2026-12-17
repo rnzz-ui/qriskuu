@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">qriskuu</string>
+    <string name="widget_name">qriskuu · hari ini</string>
+    <string name="widget_desc">Total uang masuk hari ini dan tombol Buat QRIS</string>
+    <string name="sc_charge_short">Buat QRIS</string>
+    <string name="sc_charge_long">Terima pembayaran</string>
+    <string name="sc_report_short">Laporan</string>
+    <string name="sc_report_long">Laporan penjualan</string>
+    <string name="tile_charge">Buat QRIS</string>
+    <string name="tile_cashier">Mode kasir</string>
+    <string name="widget_quick_qr_desc">Buat QRIS cepat</string>
+    <string name="widget_quick_amount_desc">Nominal cepat 10rb–100rb</string>
+    <string name="widget_recent_desc">Transaksi terbaru</string>
+    <string name="widget_week_desc">Grafik 7 hari</string>
+    <string name="widget_cashier_desc">Nyalakan / matikan mode kasir</string>
+    <string name="widget_quick_qr_name">qriskuu · Buat QRIS</string>
+    <string name="widget_quick_amount_name">qriskuu · Nominal cepat</string>
+    <string name="widget_recent_name">qriskuu · Transaksi terbaru</string>
+    <string name="widget_week_name">qriskuu · 7 hari</string>
+    <string name="widget_cashier_name">qriskuu · Mode kasir</string>
+</resources>
