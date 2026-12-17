@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">qriskuu</string>
+    <string name="widget_name">qriskuu · Kasir</string>
+    <string name="widget_desc">Ketik nominal, QRIS langsung muncul di widget, plus saldo GoPay</string>
+    <string name="sc_charge_short">Buat QRIS</string>
+    <string name="sc_charge_long">Terima pembayaran</string>
+    <string name="sc_report_short">Laporan</string>
+    <string name="sc_report_long">Laporan penjualan</string>
+    <string name="tile_charge">Buat QRIS</string>
+    <string name="tile_cashier">Mode kasir</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="widget_name">qriskuu · Cashier</string>
+    <string name="widget_desc">Type an amount and the QRIS shows right in the widget, plus your GoPay balance</string>
+    <string name="sc_charge_short">Create QRIS</string>
+    <string name="sc_charge_long">Receive payment</string>
+    <string name="sc_report_short">Reports</string>
+    <string name="sc_report_long">Sales reports</string>
+    <string name="tile_charge">Create QRIS</string>
+    <string name="tile_cashier">Cashier mode</string>
+</resources>

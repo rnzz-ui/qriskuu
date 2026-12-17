@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="charge"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_qr"
+        android:shortcutShortLabel="@string/sc_charge_short"
+        android:shortcutLongLabel="@string/sc_charge_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="qriskuu://payment/charge"
+            android:targetPackage="com.qriskuu"
+            android:targetClass="com.qriskuu.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="report"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_chart"
+        android:shortcutShortLabel="@string/sc_report_short"
+        android:shortcutLongLabel="@string/sc_report_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="qriskuu://payment/report"
+            android:targetPackage="com.qriskuu"
+            android:targetClass="com.qriskuu.MainActivity" />
+    </shortcut>
+</shortcuts>
