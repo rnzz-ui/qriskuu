@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "472427962793",
+    "project_id": "qriskuu",
+    "storage_bucket": "qriskuu.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:472427962793:android:50e4649fb56ad74ca7a4b8",
+        "android_client_info": {
+          "package_name": "com.qriskuu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD-M59jmXt45maRpXoCPT2r-3uosZrLj_8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
