@@ -123,14 +123,11 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android platform 37
+      - name: Install Android platform 37.2
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          # Mulai Android 16 nama paket memakai versi minor (mis. android-37.0)
-          PKG=$(sdkmanager --list 2>/dev/null | grep -oE 'platforms;android-37(\.0)?\b' | sort -u | tail -n1)
-          if [ -z "$PKG" ]; then echo "::error::Platform Android 37 tidak ditemukan di sdkmanager"; exit 1; fi
-          echo "Memasang $PKG"
-          sdkmanager --install "$PKG" "build-tools;36.0.0" > /dev/null
+          # compileSdk 37.2 (Compose 1.13 butuh ≥ 37.1); mulai Android 16 nama paket memakai versi minor
+          sdkmanager --install "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4

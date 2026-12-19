@@ -43,7 +43,10 @@ val hasValidSigningProps = keystorePropsFile.exists() &&
 
 android {
     namespace = "com.qriskuu"
-    compileSdk = 37
+    // Compose 1.13 butuh compileSdk ≥ 37.1 (versi minor SDK Android 17).
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     lint {
         checkReleaseBuilds = false

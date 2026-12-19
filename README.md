@@ -5,7 +5,7 @@
 — APK Size       : 3.6 MB
 
 Aplikasi kasir untuk merchant qriskuu.com: buat QRIS, pantau pembayaran live, refund, dan notifikasi uang masuk.
-Kotlin · Jetpack Compose · Material 3 · WorkManager · OkHttp · ZXing. minSdk 26, targetSdk 36 (compileSdk 37). AGP 9 + Kotlin 2.4 bawaan.
+Kotlin · Jetpack Compose · Material 3 · WorkManager · OkHttp · ZXing. minSdk 26, targetSdk 36 (compileSdk 37.2). AGP 9 + Kotlin 2.4 bawaan.
 
 ## Menjalankan
 1. Buka folder ini di **Android Studio** versi terbaru (mendukung AGP 9.5), tunggu Gradle sync.
