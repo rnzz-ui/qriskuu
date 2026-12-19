@@ -1,14 +1,14 @@
 # qriskuu — Android (`com.qriskuu`)
 
-— Latest Version : 1.6.1
-— Version Code   : 12
+— Latest Version : 1.7.0
+— Version Code   : 13
 — APK Size       : 3.6 MB
 
 Aplikasi kasir untuk merchant qriskuu.com: buat QRIS, pantau pembayaran live, refund, dan notifikasi uang masuk.
-Kotlin · Jetpack Compose · Material 3 · WorkManager · OkHttp · ZXing. minSdk 26, targetSdk 35.
+Kotlin · Jetpack Compose · Material 3 · WorkManager · OkHttp · ZXing. minSdk 26, targetSdk 36 (compileSdk 37). AGP 9 + Kotlin 2.4 bawaan.
 
 ## Menjalankan
-1. Buka folder ini di **Android Studio** (Ladybug atau lebih baru), tunggu Gradle sync.
+1. Buka folder ini di **Android Studio** versi terbaru (mendukung AGP 9.5), tunggu Gradle sync.
 2. Run ▶ ke HP/emulator.
 3. Di layar pertama, tempel **API key** dari qriskuu.com › Settings › Account (email akun harus sudah terverifikasi).
 
@@ -26,7 +26,7 @@ Build rilis: `./gradlew assembleRelease` (atur signing config dulu).
 | Refund penuh / parsial | `POST /payments/:trxid/refund` `{amount?}` |
 
 Header: `X-API-Key`. Envelope: `{success, code, message, data, meta}`.
-Key disimpan terenkripsi (EncryptedSharedPreferences / Android Keystore).
+Key disimpan terenkripsi AES-GCM dengan kunci di Android Keystore (`data/SecureStore.kt`). Key dari versi lama (EncryptedSharedPreferences) dipindahkan otomatis sekali saat app dibuka.
 
 **Format respons (diuji dengan akun asli):** `data.id`, `status` (pending/paid/expired/canceled/refunded), `amount`, `base_amount`, `fee`, `payment_link`, `qr_url` (PNG), `created_at` / `expired_at` / `paid_at` / `canceled_at` (epoch detik), `payment_from` (mis. DANA), `method` (`gopay` | `shopee`). `GET /payments?page=&limit=` — default 20, maksimal 100 per halaman; app selalu memakai limit=100 dan memuat halaman berikutnya untuk laporan / "Muat lebih banyak". Profil: `merchant_name`, `username`, `logo_url`, `gopay_connected`, `shopee_connected`, `max_active_trx`, `plan`.
 

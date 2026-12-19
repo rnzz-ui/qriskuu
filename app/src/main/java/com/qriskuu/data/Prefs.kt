@@ -1,10 +1,7 @@
 package com.qriskuu.data
 
 import android.content.Context
-import android.content.SharedPreferences
 import androidx.core.content.edit
-import androidx.security.crypto.EncryptedSharedPreferences
-import androidx.security.crypto.MasterKey
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,31 +21,23 @@ data class NotifSettings(
     val voiceLoud: Boolean = false,
 )
 
-/** API key disimpan terenkripsi (Android Keystore); sisanya di prefs biasa. */
+/** API key disimpan terenkripsi lewat [SecureStore] (Android Keystore); sisanya di prefs biasa. */
 class Prefs(ctx: Context) {
     private val json = Json { ignoreUnknownKeys = true }
 
-    private val secure: SharedPreferences = runCatching {
-        EncryptedSharedPreferences.create(
-            ctx, "qriskuu_secure",
-            MasterKey.Builder(ctx).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build(),
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,
-        )
-    }.getOrElse {
-        // Keystore rusak (jarang, mis. setelah restore) → reset, user login ulang.
-        ctx.deleteSharedPreferences("qriskuu_secure")
-        ctx.getSharedPreferences("qriskuu_secure_fallback", Context.MODE_PRIVATE)
-    }
+    private val secure = SecureStore(ctx).apply { migrateLegacy(API_KEY) }
     private val p = ctx.getSharedPreferences("qriskuu", Context.MODE_PRIVATE)
 
-    private val _apiKey = MutableStateFlow(secure.getString("api_key", null))
+    private val _apiKey = MutableStateFlow(secure.get(API_KEY))
     val apiKey: StateFlow<String?> = _apiKey.asStateFlow()
 
     fun setApiKey(k: String?) {
-        secure.edit { if (k == null) remove("api_key") else putString("api_key", k) }
+        // Bila Keystore gagal, key tetap dipakai selama app terbuka tapi tidak ditulis polos ke disk.
+        secure.put(API_KEY, k)
         _apiKey.value = k
     }
+
+    private companion object { const val API_KEY = "api_key" }
 
     private val _notif = MutableStateFlow(
         NotifSettings(
