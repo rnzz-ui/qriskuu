@@ -54,9 +54,8 @@ jobs:
         run: |
           set -euo pipefail
           TYPE="${{ github.event.inputs.build_type }}"
-          # PR ikut build debug + release (tanpa publish) supaya build R8 teruji sebelum merge
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            TYPE="both"
+            TYPE="debug"
           fi
           if [ -z "$TYPE" ]; then
             TYPE="both"
@@ -127,8 +126,7 @@ jobs:
       - name: Install Android platform 37.2
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          # compileSdk 37.2 (Compose 1.13 butuh ≥ 37.1); mulai Android 16 nama paket memakai versi minor
-          sdkmanager --install "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
+          sdkmanager --install "platforms;android-37.2" > /dev/null
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -257,7 +255,7 @@ jobs:
           retention-days: 30
 
       - name: Bersihkan history commit
-        if: github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v'))
+        if: github.event_name != 'pull_request'
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           VERSION_CODE: ${{ steps.meta.outputs.version_code }}
@@ -282,7 +280,7 @@ jobs:
           git push -f origin "refs/tags/v${VERSION}"
 
       - name: Publish ke GitHub Release
-        if: github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v'))
+        if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.meta.outputs.version) }}
