@@ -54,8 +54,9 @@ jobs:
         run: |
           set -euo pipefail
           TYPE="${{ github.event.inputs.build_type }}"
+          # PR ikut build debug + release (tanpa publish) supaya build R8 teruji sebelum merge
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            TYPE="debug"
+            TYPE="both"
           fi
           if [ -z "$TYPE" ]; then
             TYPE="both"
@@ -256,7 +257,7 @@ jobs:
           retention-days: 30
 
       - name: Bersihkan history commit
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v'))
         env:
           VERSION: ${{ steps.meta.outputs.version }}
           VERSION_CODE: ${{ steps.meta.outputs.version_code }}
@@ -281,7 +282,7 @@ jobs:
           git push -f origin "refs/tags/v${VERSION}"
 
       - name: Publish ke GitHub Release
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', steps.meta.outputs.version) }}
